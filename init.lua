@@ -727,11 +727,10 @@ require('lazy').setup({
         -- python = { "isort", "black" },
         --
         -- You can use 'stop_after_first' to run the first available formatter from the list
-        javascript = { 'prettierd', lsp_format = 'last' },
-        typescript = { 'prettierd', lsp_format = 'last' },
-        typescriptreact = { 'prettierd', lsp_format = 'last' },
-        json = { 'prettierd' },
-        markdown = { 'prettierd' },
+        --
+        -- Web-family filetypes (JS/TS, JSON, CSS, Markdown, ...) are added in
+        -- `config` below: their formatter follows the project's config
+        -- (oxfmt, Biome or Prettier) instead of always being Prettier.
       },
       formatters = {
         ktfmt = {
@@ -775,6 +774,13 @@ require('lazy').setup({
         },
       },
     },
+    config = function(_, opts)
+      local project_formatter = require 'custom.project-formatter'
+      for _, filetype in ipairs(project_formatter.filetypes) do
+        opts.formatters_by_ft[filetype] = project_formatter.formatters_for_buffer
+      end
+      require('conform').setup(opts)
+    end,
   },
 
   { -- Autocompletion
