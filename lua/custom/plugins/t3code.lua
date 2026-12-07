@@ -6,7 +6,8 @@ local function run(id)
 end
 
 return {
-  'trcoffman/t3code.nvim',
+  -- Local checkout for a tighter dev loop (:T3Reload picks up edits).
+  dir = vim.fn.expand '~/src/t3code.nvim',
   dependencies = {
     -- fork of sindrets/diffview.nvim
     'trcoffman/diffview.nvim', -- required for :T3Diff
@@ -38,7 +39,7 @@ return {
     { '<leader>a/', '<cmd>T3Search<cr>', desc = 'T3: search threads' },
     { '<leader>aA', '<cmd>T3Archived<cr>', desc = 'T3: archived threads' },
     { '<leader>an', '<cmd>T3New<cr>', desc = 'T3: new thread' },
-    { '<leader>aN', run 'new-ask', desc = 'T3: new thread, choose where it runs' },
+    { '<leader>aN', run 'new-pick', desc = 'T3: new thread, choose project' },
     { '<leader>ai', run 'write', desc = 'T3: write a message' },
     {
       '<leader>as',
@@ -68,6 +69,7 @@ return {
   },
   opts = {
     picker = 'snacks',
+    runtime_mode = 'auto', -- new threads; plugin default is 'approval-required' (Supervised)
   },
   config = function(_, opts)
     require('t3code').setup(opts)

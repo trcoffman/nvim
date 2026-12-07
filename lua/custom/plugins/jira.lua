@@ -1,6 +1,7 @@
 return {
   -- fork of kid-icarus/jira.nvim
   'trcoffman/jira.nvim',
+  enabled = false,
   lazy = true,
   dependencies = {
     -- fork of nvim-lua/plenary.nvim
