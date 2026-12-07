@@ -1,4 +1,4 @@
--- fork of NicolasGB/jj.nvim (audited at 64605c8)
+-- fork of NicolasGB/jj.nvim (audited at a3ca5ee)
 return {
   'trcoffman/jj.nvim',
   dependencies = {
@@ -8,6 +8,8 @@ return {
     'trcoffman/diffview.nvim', -- optional - diff backend
   },
   config = function()
-    require('jj').setup {}
+    require('jj').setup {
+      diff = { backend = 'diffview' },
+    }
   end,
 }
