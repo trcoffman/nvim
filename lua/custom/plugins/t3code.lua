@@ -39,7 +39,6 @@ return {
     { '<leader>a/', '<cmd>T3Search<cr>', desc = 'T3: search threads' },
     { '<leader>aA', '<cmd>T3Archived<cr>', desc = 'T3: archived threads' },
     { '<leader>an', '<cmd>T3New<cr>', desc = 'T3: new thread' },
-    { '<leader>aN', run 'new-pick', desc = 'T3: new thread, choose project' },
     { '<leader>ai', run 'write', desc = 'T3: write a message' },
     {
       '<leader>as',
