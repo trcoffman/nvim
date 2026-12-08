@@ -6,15 +6,19 @@ local function run(id)
 end
 
 return {
-  -- Local checkout for a tighter dev loop (:T3Reload picks up edits).
-  dir = vim.fn.expand '~/src/t3code.nvim',
+  -- Local checkout for live development: edit ~/src/t3code.nvim, then :T3Reload.
+  -- To go back to the published fork, replace `dir`/`name` with 'trcoffman/t3code.nvim'.
+  dir = '~/src/t3code.nvim',
+  name = 't3code.nvim',
   dependencies = {
     -- fork of sindrets/diffview.nvim
     'trcoffman/diffview.nvim', -- required for :T3Diff
     -- fork of folke/snacks.nvim
     'trcoffman/snacks.nvim', -- optional - pickers
     -- fork of pwntester/octo.nvim
-    'trcoffman/octo.nvim', -- optional - :T3PR
+    'trcoffman/octo.nvim', -- optional - :T3PR for GitHub pull requests
+    -- fork of harrisoncramer/gitlab.nvim (see gitlab.lua)
+    'gitlab.nvim', -- optional - :T3PR for GitLab merge requests
   },
   cmd = {
     'T3Commands',
@@ -63,7 +67,8 @@ return {
     { '<leader>aD', run 'diff-all', desc = 'T3: review everything the thread changed' },
     { '<leader>ah', run 'history', desc = 'T3: file history' },
     { '<leader>ar', run 'revset', desc = 'T3: revset' },
-    { '<leader>aP', run 'pr', desc = 'T3: pull request' },
+    { '<leader>aP', run 'pr', desc = 'T3: pull/merge request' },
+    { '<leader>aR', run 'mr-review', desc = 'T3: review merge request in gitlab.nvim' },
     { '<leader>ac', run 'panel', desc = 'T3: thread panel' },
   },
   opts = {
@@ -82,6 +87,9 @@ return {
           package.loaded[name] = nil
         end
       end
+      -- Re-source the plugin/ file too, so edits to the :T3* commands take effect.
+      vim.g.loaded_t3code = nil
+      vim.cmd.source(vim.fn.expand '~/src/t3code.nvim/plugin/t3code.lua')
       require('t3code').setup(opts)
       vim.notify('t3code: reloaded', vim.log.levels.INFO)
     end, { desc = 'Reload the t3code plugin from disk' })
