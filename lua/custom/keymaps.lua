@@ -55,5 +55,38 @@ vim.keymap.set('n', '<Leader>bd', ':bd<CR>', { desc = '[D]elete buffer' })
 -- Custom: Tab management keymaps
 vim.keymap.set('n', '<Leader>tc', '<cmd>tabclose<CR>', { desc = '[T]ab [C]lose' })
 
+-- Custom: jjui in a vertical kitty split at nvim's cwd.
+-- The split is the jjui process's own window, so it closes when jjui quits.
+vim.keymap.set('n', '<Leader>jj', function()
+  local kitty = vim.fn.exepath 'kitty'
+  if kitty == '' then
+    kitty = '/Applications/kitty.app/Contents/MacOS/kitty'
+  end
+  local jjui = vim.fn.exepath 'jjui'
+  local window_id = vim.env.KITTY_WINDOW_ID
+  if not window_id or not vim.env.KITTY_LISTEN_ON or jjui == '' then
+    vim.notify('jjui split needs nvim running in kitty with remote control and jjui installed', vim.log.levels.ERROR)
+    return
+  end
+  -- `vsplit` only splits side by side in the `splits` layout; switch this tab to it first.
+  vim.system({ kitty, '@', 'goto-layout', '--match', 'id:' .. window_id, 'splits' }):wait()
+
+  vim.system({
+    kitty, '@', 'launch',
+    '--match', 'id:' .. window_id,
+    '--location', 'vsplit',
+    '--cwd', vim.fn.getcwd(),
+    -- kitty's launched process gets a minimal PATH; jjui needs `jj` from it.
+    '--env', 'PATH=' .. vim.env.PATH,
+    jjui,
+  }, { text = true }, function(res)
+    if res.code ~= 0 then
+      vim.schedule(function()
+        vim.notify('kitty @ launch failed: ' .. (res.stderr or ''), vim.log.levels.ERROR)
+      end)
+    end
+  end)
+end, { desc = 'JJUI in kitty split' })
+
 -- Get jumplist working
 vim.keymap.set('n', '<C-I>', '<C-I>', { desc = 'Move forward in jumplist' })
