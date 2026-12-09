@@ -962,9 +962,48 @@ require('lazy').setup({
       }
 
       -- Load the colorscheme here.
-      -- Like many other themes, this one has different styles, and you could load
-      -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'tokyonight-moon'
+      -- On macOS, follow the system appearance: miniautumn (from mini.nvim) in light mode and
+      -- tokyonight-moon in dark mode (kitty does the same via *-theme.auto.conf).
+      local schemes = { light = 'miniautumn', dark = 'tokyonight-moon' }
+      if vim.fn.has 'mac' == 0 then
+        vim.cmd.colorscheme(schemes.dark)
+        return
+      end
+
+      -- `defaults read -g AppleInterfaceStyle` prints "Dark" in dark mode and exits non-zero in light mode.
+      local cmd = { 'defaults', 'read', '-g', 'AppleInterfaceStyle' }
+      local function mode_of(result)
+        return (result.code == 0 and (result.stdout or ''):match 'Dark') and 'dark' or 'light'
+      end
+
+      local current
+      local function apply(mode)
+        if mode == current then
+          return
+        end
+        current = mode
+        -- miniautumn picks its palette from 'background', so set that first. Clearing colors_name
+        -- stops the change to 'background' from reloading the old colorscheme.
+        vim.g.colors_name = nil
+        vim.o.background = mode
+        vim.cmd.colorscheme(schemes[mode])
+      end
+
+      apply(mode_of(vim.system(cmd, { text = true }):wait()))
+
+      -- Neovim isn't told when macOS changes appearance, so check again on focus and every few seconds.
+      local function refresh()
+        vim.system(cmd, { text = true }, function(result)
+          vim.schedule(function()
+            apply(mode_of(result))
+          end)
+        end)
+      end
+      vim.api.nvim_create_autocmd('FocusGained', {
+        group = vim.api.nvim_create_augroup('os-appearance-colorscheme', { clear = true }),
+        callback = refresh,
+      })
+      vim.uv.new_timer():start(3000, 3000, refresh)
     end,
   },
 

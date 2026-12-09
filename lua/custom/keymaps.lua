@@ -54,7 +54,7 @@ vim.keymap.set('n', '<Leader>bd', ':bd<CR>', { desc = '[D]elete buffer' })
 
 -- Custom: Tab management keymaps
 vim.keymap.set('n', '<Leader>tn', '<cmd>tabnew<CR>', { desc = '[T]ab [N]ew' })
-vim.keymap.set('n', '<Leader>tc', '<cmd>tabclose<CR>', { desc = '[T]ab [C]lose' })
+vim.keymap.set('n', '<Leader>tq', '<cmd>tabclose<CR>', { desc = '[T]ab [Q]uit' })
 vim.keymap.set('n', '<Leader>to', '<cmd>tabonly<CR>', { desc = '[T]ab [O]nly (close other tabs)' })
 
 -- Custom: jjui in a vertical kitty split at nvim's cwd.
