@@ -300,7 +300,8 @@ require('lazy').setup({
       spec = {
         { '<leader>gh', group = 'Gitsigns' },
         { '<leader>s', group = '[S]earch' },
-        { '<leader>t', group = '[T]oggle' },
+        { '<leader>t', group = '[T]abs & toggles' },
+        { '<leader>tt', group = '[T]oggles' },
         { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
       },
     },
@@ -477,7 +478,7 @@ require('lazy').setup({
           --
           -- This may be unwanted, since they displace some of your code
           if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
-            map('<leader>th', function()
+            map('<leader>tth', function()
               vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
             end, '[T]oggle Inlay [H]ints')
           end
@@ -525,7 +526,7 @@ require('lazy').setup({
       vim.diagnostic.config(diagnostic_config_virtual_text)
 
       local virtual_lines_enabled = true
-      vim.keymap.set('n', '<leader>tv', function()
+      vim.keymap.set('n', '<leader>ttv', function()
         virtual_lines_enabled = not virtual_lines_enabled
         if virtual_lines_enabled then
           vim.diagnostic.config(diagnostic_config_virtual_text)

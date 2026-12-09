@@ -52,12 +52,12 @@ return {
         map('n', '<leader>gb', function()
           gitsigns.blame()
         end, { desc = '[b]lame' })
-        map('n', '<leader>tb', gitsigns.toggle_current_line_blame, { desc = 'toggle [b]lame' })
+        map('n', '<leader>ttb', gitsigns.toggle_current_line_blame, { desc = 'toggle [b]lame' })
         map('n', '<leader>ghd', gitsigns.diffthis, { desc = '[d]iff' })
         map('n', '<leader>ghD', function()
           gitsigns.diffthis '~'
         end, { desc = '[D]iff against ~' })
-        map('n', '<leader>tD', gitsigns.toggle_deleted, { desc = 'toggle deleted' })
+        map('n', '<leader>ttD', gitsigns.toggle_deleted, { desc = 'toggle deleted' })
         -- Text object
         map({ 'o', 'x' }, 'ih', ':<C-U>Gitsigns select_hunk<CR>')
       end,

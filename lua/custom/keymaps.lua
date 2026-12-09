@@ -7,7 +7,7 @@ vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
-vim.keymap.set('n', '<leader>td', function()
+vim.keymap.set('n', '<leader>ttd', function()
   if vim.diagnostic.is_enabled() then
     vim.diagnostic.enable(false)
   else
@@ -53,7 +53,9 @@ vim.keymap.set('n', '<Leader>fD', ':Remove!<CR>', { desc = '[D]elete current fil
 vim.keymap.set('n', '<Leader>bd', ':bd<CR>', { desc = '[D]elete buffer' })
 
 -- Custom: Tab management keymaps
+vim.keymap.set('n', '<Leader>tn', '<cmd>tabnew<CR>', { desc = '[T]ab [N]ew' })
 vim.keymap.set('n', '<Leader>tc', '<cmd>tabclose<CR>', { desc = '[T]ab [C]lose' })
+vim.keymap.set('n', '<Leader>to', '<cmd>tabonly<CR>', { desc = '[T]ab [O]nly (close other tabs)' })
 
 -- Custom: jjui in a vertical kitty split at nvim's cwd.
 -- The split is the jjui process's own window, so it closes when jjui quits.

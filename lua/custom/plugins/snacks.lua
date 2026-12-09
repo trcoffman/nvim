@@ -45,7 +45,7 @@ return {
   },
   keys = {
     {
-      '<leader>ts',
+      '<leader>tts',
       function()
         if require('snacks').scroll.enabled then
           require('snacks').scroll.disable()

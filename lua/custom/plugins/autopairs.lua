@@ -17,7 +17,7 @@ return {
   end,
   keys = {
     {
-      '<leader>ta',
+      '<leader>tta',
       function()
         require('nvim-autopairs').toggle()
       end,
