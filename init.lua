@@ -965,6 +965,9 @@ require('lazy').setup({
       -- On macOS, follow the system appearance: miniautumn (from mini.nvim) in light mode and
       -- tokyonight-moon in dark mode (kitty does the same via *-theme.auto.conf).
       local schemes = { light = 'miniautumn', dark = 'tokyonight-moon' }
+      -- Nvim only enables this automatically after init.lua runs, but miniautumn (mini.hues)
+      -- refuses to load without it.
+      vim.o.termguicolors = true
       if vim.fn.has 'mac' == 0 then
         vim.cmd.colorscheme(schemes.dark)
         return
