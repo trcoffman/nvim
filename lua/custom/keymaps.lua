@@ -80,6 +80,9 @@ vim.keymap.set('n', '<Leader>jj', function()
     '--cwd', vim.fn.getcwd(),
     -- kitty's launched process gets a minimal PATH; jjui needs `jj` from it.
     '--env', 'PATH=' .. vim.env.PATH,
+    -- Nor does it get EDITOR/VISUAL from the shell rc, so jj would fall back to nano/pico.
+    '--env', 'EDITOR=' .. (vim.env.EDITOR or 'nvim'),
+    '--env', 'VISUAL=' .. (vim.env.VISUAL or vim.env.EDITOR or 'nvim'),
     jjui,
   }, { text = true }, function(res)
     if res.code ~= 0 then
