@@ -33,11 +33,8 @@ local function auth_provider()
 end
 
 return {
-  -- fork of harrisoncramer/gitlab.nvim. Local checkout while the open_merge_request and
-  -- detached-HEAD (jj) changes on branch t3code-detached-head are unpublished; afterwards use
-  -- 'trcoffman/gitlab.nvim' instead of `dir`/`name`.
-  dir = '~/src/gitlab.nvim',
-  name = 'gitlab.nvim',
+  -- fork of harrisoncramer/gitlab.nvim
+  'trcoffman/gitlab.nvim',
   dependencies = {
     -- fork of MunifTanjim/nui.nvim
     'trcoffman/nui.nvim',
