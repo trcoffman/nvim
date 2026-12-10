@@ -955,18 +955,22 @@ require('lazy').setup({
     priority = 1000, -- Make sure to load this before all the other start plugins.
     config = function()
       ---@diagnostic disable-next-line: missing-fields
+      local contrast = require 'custom.tokyonight_contrast'
       require('tokyonight').setup {
         styles = {
           comments = { italic = false }, -- Disable italics in comments
         },
+        -- Darken tokyonight-day's pale text colors to readable contrast (no effect on dark styles).
+        on_colors = contrast.on_colors,
+        on_highlights = contrast.on_highlights,
       }
 
       -- Load the colorscheme here.
-      -- On macOS, follow the system appearance: miniautumn (from mini.nvim) in light mode and
+      -- On macOS, follow the system appearance: tokyonight-day in light mode and
       -- tokyonight-moon in dark mode (kitty does the same via *-theme.auto.conf).
-      local schemes = { light = 'miniautumn', dark = 'tokyonight-moon' }
-      -- Nvim only enables this automatically after init.lua runs, but miniautumn (mini.hues)
-      -- refuses to load without it.
+      local schemes = { light = 'tokyonight-day', dark = 'tokyonight-moon' }
+      -- Nvim only enables this automatically after init.lua runs; set it up front so the
+      -- colorscheme loads with true colors from the start.
       vim.o.termguicolors = true
       if vim.fn.has 'mac' == 0 then
         vim.cmd.colorscheme(schemes.dark)
@@ -985,8 +989,8 @@ require('lazy').setup({
           return
         end
         current = mode
-        -- miniautumn picks its palette from 'background', so set that first. Clearing colors_name
-        -- stops the change to 'background' from reloading the old colorscheme.
+        -- Set 'background' to match first (some colorschemes pick their palette from it). Clearing
+        -- colors_name stops the change to 'background' from reloading the old colorscheme.
         vim.g.colors_name = nil
         vim.o.background = mode
         vim.cmd.colorscheme(schemes[mode])
